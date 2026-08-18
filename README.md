@@ -6,11 +6,17 @@ A sleek, modern web-based Roku remote control application that allows you to dis
 
 ## Features
 
-- **Device Discovery**: Automatically scan and find Roku devices on your local network
+- **Saved Device Switching**: Keeps discovered devices available across restarts and lets you switch devices from the remote without rescanning
+- **Background Discovery**: Refreshes the saved list every 7 days and removes devices only after they have been unseen for 14 days
+- **TV Power Controls**: Shows separate power on/off controls for Roku TVs while hiding them for sticks and players
+- **Keyboard Passthrough**: Type or paste into Roku on-screen keyboards, with Enter, Backspace, and arrow-key support
+- **Native Roku Search**: Navigates directly to the device's built-in Roku Search from the web remote
+- **Custom Quick Launch**: Reorder or hide installed apps independently for each Roku device
 - **Loads All Apps**: Now loads all installed apps from your Roku device, not just a predefined list.
 - **Full Remote Control**: Complete set of remote control functions including:
   - Navigation (Up, Down, Left, Right, OK)
   - Playback controls (Play/Pause, Forward, Rewind)
+  - Instant Replay (jump back several seconds)
   - Volume controls (Up, Down, Mute)
   - Home and Back buttons
 - **Beautiful UI**: 
@@ -82,6 +88,18 @@ python roku_remote.py
 3. Click "Scan for Devices" to find Roku devices on your network
 
 4. Select a device to open its remote control interface
+
+The device selector at the top of the remote switches directly between saved
+devices. Use **Customize** in Quick Launch to reorder or hide apps; these
+preferences are stored in the browser for each device.
+
+### Device cache timing
+
+The defaults can be overridden with environment variables when needed:
+
+- `ROKU_DEVICE_REFRESH_SECONDS`: background discovery interval (default: 7 days)
+- `ROKU_DEVICE_STALE_SECONDS`: time unseen devices remain saved (default: 14 days)
+- `ROKU_DEVICE_CACHE`: optional path for the persistent device cache
 
 ## Development Setup
 

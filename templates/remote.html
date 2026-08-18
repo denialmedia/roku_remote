@@ -4,103 +4,96 @@
 
 {% block content %}
     <div class="remote-container">
-        <div class="back-button">
-            <button onclick="window.location.href='/'">
-                <i class="fas fa-arrow-left"></i> Back to Devices
+        <div class="remote-toolbar">
+            <button class="back-link" type="button" onclick="window.location.href='/'">
+                <i class="fas fa-arrow-left"></i> Devices
             </button>
+            <label class="device-switcher-label" for="deviceSwitcher">Control</label>
+            <select id="deviceSwitcher" class="device-switcher" aria-label="Switch Roku device">
+                <option value="{{ ip }}">{{ ip }}</option>
+            </select>
         </div>
 
         <div class="remote-status">
-            <i class="fas fa-wifi"></i> Connected to: <span id="ipAddress">{{ip}}</span>
+            <i class="fas fa-wifi"></i>
+            <span id="deviceName">Connected</span>
+            <span id="ipAddress">{{ ip }}</span>
         </div>
 
         <div class="remote-grid">
-            <!-- Top Row Buttons -->
-            <div class="button-row">
-                <button class="control-button" onclick="sendCommand('back')">
+            <div class="button-row primary-row">
+                <button class="control-button power-control power-on" type="button" aria-label="Power on" title="Power on" onclick="sendCommand('poweron', this)" hidden>
+                    <i class="fas fa-power-off"></i><span>On</span>
+                </button>
+                <button class="control-button remote-back" type="button" aria-label="Back" onclick="sendCommand('back', this)">
                     <i class="fas fa-arrow-left"></i>
                 </button>
-                <button class="control-button" onclick="sendCommand('home')">
+                <button class="control-button remote-home" type="button" aria-label="Home" onclick="sendCommand('home', this)">
                     <i class="fas fa-home"></i>
                 </button>
+                <button class="control-button remote-options" type="button" aria-label="Options" onclick="sendCommand('info', this)">
+                    <i class="fas fa-asterisk"></i>
+                </button>
+                <button class="control-button power-control power-off" type="button" aria-label="Power off" title="Power off" onclick="sendCommand('poweroff', this)" hidden>
+                    <i class="fas fa-power-off"></i><span>Off</span>
+                </button>
             </div>
 
-            <!-- Navigation Cluster -->
             <div class="navigation-cluster">
-                <button class="nav-button nav-up" onclick="sendCommand('up')">
-                    <i class="fas fa-chevron-up"></i>
-                </button>
-                <button class="nav-button nav-left" onclick="sendCommand('left')">
-                    <i class="fas fa-chevron-left"></i>
-                </button>
-                <button class="nav-button nav-ok" onclick="sendCommand('select')">
-                    <i class="fas fa-circle"></i>
-                </button>
-                <button class="nav-button nav-right" onclick="sendCommand('right')">
-                    <i class="fas fa-chevron-right"></i>
-                </button>
-                <button class="nav-button nav-down" onclick="sendCommand('down')">
-                    <i class="fas fa-chevron-down"></i>
-                </button>
+                <button class="nav-button nav-up" type="button" aria-label="Up" onclick="sendCommand('up', this)"><i class="fas fa-chevron-up"></i></button>
+                <button class="nav-button nav-left" type="button" aria-label="Left" onclick="sendCommand('left', this)"><i class="fas fa-chevron-left"></i></button>
+                <button class="nav-button nav-ok" type="button" aria-label="OK" onclick="sendCommand('select', this)"><i class="fas fa-circle"></i></button>
+                <button class="nav-button nav-right" type="button" aria-label="Right" onclick="sendCommand('right', this)"><i class="fas fa-chevron-right"></i></button>
+                <button class="nav-button nav-down" type="button" aria-label="Down" onclick="sendCommand('down', this)"><i class="fas fa-chevron-down"></i></button>
             </div>
 
-            <!-- Playback Controls -->
-            <div class="button-row">
-                <button class="control-button" onclick="sendCommand('rev')">
-                    <i class="fas fa-backward"></i>
+            <div class="button-row playback-row">
+                <button class="control-button instant-replay-button" type="button" aria-label="Instant replay" title="Instant replay — jump back several seconds" onclick="sendCommand('instantreplay', this)">
+                    <i class="fas fa-rotate-left"></i>
                 </button>
-                <button class="control-button" onclick="sendCommand('play')">
-                    <i class="fas fa-play"></i>
-                </button>
-                <button class="control-button" onclick="sendCommand('fwd')">
-                    <i class="fas fa-forward"></i>
-                </button>
+                <button class="control-button" type="button" aria-label="Rewind" onclick="sendCommand('rev', this)"><i class="fas fa-backward"></i></button>
+                <button class="control-button" type="button" aria-label="Play or pause" onclick="sendCommand('play', this)"><i class="fas fa-play"></i></button>
+                <button class="control-button" type="button" aria-label="Fast forward" onclick="sendCommand('fwd', this)"><i class="fas fa-forward"></i></button>
             </div>
 
-            <!-- Volume Controls -->
             <div class="volume-row">
-                <button class="volume-button" onclick="sendCommand('volume_down')">
-                    <i class="fas fa-volume-down"></i>
+                <button class="control-button native-search-button" type="button" aria-label="Open Roku Search" title="Open Roku Search" onclick="openNativeRokuSearch(this)">
+                    <i class="fas fa-magnifying-glass"></i>
                 </button>
-                <button class="volume-button" onclick="sendCommand('volume_mute')">
-                    <i class="fas fa-volume-mute"></i>
-                </button>
-                <button class="volume-button" onclick="sendCommand('volume_up')">
-                    <i class="fas fa-volume-up"></i>
-                </button>
+                <button class="volume-button" type="button" aria-label="Volume down" onclick="sendCommand('volume_down', this)"><i class="fas fa-volume-down"></i></button>
+                <button class="volume-button" type="button" aria-label="Mute" onclick="sendCommand('volume_mute', this)"><i class="fas fa-volume-mute"></i></button>
+                <button class="volume-button" type="button" aria-label="Volume up" onclick="sendCommand('volume_up', this)"><i class="fas fa-volume-up"></i></button>
             </div>
         </div>
 
-        <div class="apps-section">
-            <h3>Quick Launch</h3>
-            <div id="apps-container" class="apps-container">
-                <div class="loading-apps">Loading apps...</div>
+        <section class="keyboard-section" aria-labelledby="keyboardHeading">
+            <div class="section-heading">
+                <div>
+                    <h3 id="keyboardHeading"><i class="fas fa-keyboard"></i> Keyboard passthrough</h3>
+                    <p>Focus the field and type or paste while a Roku keyboard is open.</p>
+                </div>
             </div>
-        </div>
+            <input id="keyboardInput" class="keyboard-input" type="text" autocomplete="off" spellcheck="false" placeholder="Click here, then type on your keyboard">
+            <p class="keyboard-hint">Arrow keys navigate. Enter and Backspace are passed through.</p>
+        </section>
+
+        <section class="apps-section">
+            <div class="section-heading apps-heading">
+                <div>
+                    <h3>Quick Launch</h3>
+                    <p id="appsHint">Choose an app to launch it.</p>
+                </div>
+                <button id="customizeAppsButton" class="secondary-button" type="button" onclick="toggleCustomizeApps()">
+                    <i class="fas fa-sliders"></i> Customize
+                </button>
+            </div>
+            <div id="apps-container" class="apps-container">
+                <div class="loading-apps">Loading apps…</div>
+            </div>
+            <div id="hiddenAppsSection" class="hidden-apps" hidden>
+                <h4>Hidden apps</h4>
+                <div id="hiddenAppsContainer" class="hidden-apps-list"></div>
+            </div>
+        </section>
     </div>
-    <script>
-        function sendCommand(command) {
-            const ip = document.getElementById('ipAddress').textContent;
-            fetch('/command', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    ip: ip,
-                    command: command
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'error') {
-                    alert('Error: ' + data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Failed to send command');
-            });
-        }
-    </script>
 {% endblock %}

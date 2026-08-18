@@ -42,3 +42,6 @@ log/
 .env.local
 *.db
 *.sqlite3
+
+# Runtime device discovery cache
+instance/
